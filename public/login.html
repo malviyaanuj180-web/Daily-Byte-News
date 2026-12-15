@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Daily Byte News</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+    .box{background:var(--card);width:100%;max-width:400px;padding:32px;border-radius:8px;box-shadow:0 4px 20px #0004;border-top:5px solid var(--red)}
+    .box h1{margin:0 0 4px}.box label{display:block;margin:14px 0 4px;font-weight:600}
+    .box input{width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--text);font-size:15px}
+    .box button.btn{width:100%;margin-top:20px;padding:12px;font-size:16px}
+    .err{background:#fdd;color:#900;padding:10px;border-radius:4px;margin-top:14px;display:none}
+    .hint{font-size:13px;color:var(--muted);margin-top:18px;line-height:1.6}
+    .pw{position:relative}.pw span{position:absolute;right:10px;top:10px;cursor:pointer;font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <form class="box" id="form" novalidate>
+      <a class="logo" href="/">Daily Byte <span>NEWS</span></a>
+      <h1>Sign in</h1>
+      <p class="muted">Welcome back! Log in to continue.</p>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <label for="password">Password</label>
+      <div class="pw"><input id="password" type="password" autocomplete="current-password" required><span id="toggle">Show</span></div>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" id="go">Log in</button>
+      <p class="hint">Demo account:<br><b>demo@dailybyte.com</b> / <b>demo1234</b><br><a href="/">&larr; Continue as guest</a></p>
+    </form>
+  </div>
+  <script>
+    if (localStorage.getItem("dark") === "1") document.body.classList.add("dark");
+    const $ = s => document.querySelector(s);
+    $("#toggle").onclick = () => {
+      const p = $("#password"), show = p.type === "password";
+      p.type = show ? "text" : "password"; $("#toggle").textContent = show ? "Hide" : "Show";
+    };
+    $("#form").onsubmit = async e => {
+      e.preventDefault();
+      const err = $("#err"); err.style.display = "none";
+      const email = $("#email").value.trim(), password = $("#password").value;
+      if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = "Enter a valid email address."; err.style.display = "block"; return; }
+      if (!password) { err.textContent = "Enter your password."; err.style.display = "block"; return; }
+      $("#go").disabled = true; $("#go").textContent = "Signing in...";
+      try {
+        const r = await fetch("/api/auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "login", email, password }) });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.error || "Login failed");
+        location.href = "/";
+      } catch (ex) {
+        err.textContent = ex.message; err.style.display = "block";
+        $("#go").disabled = false; $("#go").textContent = "Log in";
+      }
+    };
+  </script>
+</body>
+</html>

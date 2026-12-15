@@ -1,0 +1,7 @@
+{
+  "name": "daily-byte-news",
+  "version": "1.0.0",
+  "description": "News channel web app with API, search, categories, article pages, bookmarks and dark mode",
+  "scripts": { "start": "node server.js", "dev": "node server.js" },
+  "license": "MIT"
+}

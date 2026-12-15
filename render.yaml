@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: daily-byte-news
+    runtime: node
+    plan: free
+    buildCommand: echo "no build step"
+    startCommand: node server.js
+    envVars:
+      - key: AUTH_SECRET
+        generateValue: true
