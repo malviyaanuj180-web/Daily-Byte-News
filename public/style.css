@@ -42,3 +42,20 @@ small,.muted{color:var(--muted)}
 .empty,.loading{text-align:center;padding:50px;color:var(--muted)}
 footer{background:#111;color:#bbb;text-align:center;padding:16px;margin-top:30px}
 @media(max-width:700px){.hero{grid-template-columns:1fr}}
+#progress{position:fixed;top:0;left:0;height:4px;background:var(--red);width:0;z-index:50}
+#top{display:none;position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:20px;cursor:pointer;z-index:50}
+.layout{display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:start}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.bar select{padding:6px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:4px}
+.widget{background:var(--card);padding:14px;border-radius:6px;margin-bottom:16px;box-shadow:0 1px 4px #0003}
+.widget h3{margin:0 0 10px;border-bottom:2px solid var(--red);padding-bottom:6px}
+.trend{list-style:none;padding:0;margin:0}
+.trend li{display:grid;grid-template-columns:24px 1fr;gap:2px 8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.trend b{color:var(--red);font-size:18px;grid-row:span 2}
+.temp{font-size:36px;font-weight:700}
+#news-form input,.comments input,.comments textarea{width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:4px;font-family:inherit}
+.comments textarea{height:70px}
+.comment{border-top:1px solid var(--line);padding:8px 0}
+.actions{display:flex;gap:8px;margin-bottom:12px}
+.article .btn{margin:12px 8px 0 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}}
